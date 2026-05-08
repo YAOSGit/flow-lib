@@ -1,0 +1,46 @@
+# Source files (not needed - dist is bundled)
+src
+examples
+e2e
+tsconfig.json
+tsconfig.app.json
+tsconfig.vitest.json
+vitest.config.ts
+vitest.unit.config.ts
+vitest.type.config.ts
+vitest.e2e.config.ts
+biome.json
+esbuild.config.js
+
+# Tests
+**/*.test.ts
+**/*.test-d.ts
+
+# IDE/Editor
+.idea
+.vscode
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
+
+# Coverage
+coverage
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+.env.keys
+
+# Development
+node_modules

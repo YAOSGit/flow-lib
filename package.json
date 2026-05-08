@@ -1,0 +1,73 @@
+{
+	"name": "@yaos-git/flow-lib",
+	"version": "126.0.0",
+	"description": "Schema-first flow orchestration library with pattern-based events.",
+	"type": "module",
+	"main": "dist/index.js",
+	"types": "dist/index.d.ts",
+	"exports": {
+		".": "./dist/index.js"
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"dev": "run-tui -r \"^dev:\"",
+		"dev:typescript": "tsgo --watch --noEmit -p tsconfig.app.json",
+		"dev:test": "vitest --watch",
+		"build": "node esbuild.config.js && tsgo --project tsconfig.app.json --emitDeclarationOnly --outDir dist",
+		"lint": "npm run lint:types && npm run lint:fix && npm run lint:format && npm run lint:audit",
+		"lint:types": "tsgo --noEmit -p tsconfig.app.json",
+		"lint:fix": "biome check . --write",
+		"lint:format": "biome format . --write",
+		"lint:check": "biome lint .",
+		"lint:audit": "npm audit",
+		"test": "npm run test:unit && npm run test:types && npm run test:e2e",
+		"test:unit": "vitest run -c vitest.unit.config.ts",
+		"test:types": "vitest run -c vitest.type.config.ts",
+		"test:e2e": "vitest run -c vitest.e2e.config.ts",
+		"coverage": "vitest run --coverage",
+		"size": "size-limit",
+		"prepublishOnly": "npm run lint && npm run test && npm run size && npm run build"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/YAOSGit/flow-lib.git"
+	},
+	"author": {
+		"name": "Ygor de Paula",
+		"email": "ygorh.de.paula@gmail.com"
+	},
+	"license": "ISC",
+	"keywords": [
+		"flow",
+		"orchestration",
+		"state-machine",
+		"workflow",
+		"standard-schema",
+		"events"
+	],
+	"dependencies": {},
+	"devDependencies": {
+		"@biomejs/biome": "^2.4.8",
+		"@size-limit/file": "^11.2.0",
+		"@standard-schema/spec": "^1.0.0",
+		"@types/node": "^22.0.0",
+		"@types/picomatch": "^4.0.2",
+		"@typescript/native-preview": "^7.0.0-dev.20251216",
+		"@vitest/coverage-v8": "^4.1.0",
+		"@yaos-git/run-tui": "^126.0.0",
+		"@yaos-git/toolkit": "file:../toolkit/yaos-git-toolkit-0.0.26-3-19b.tgz",
+		"esbuild": "^0.27.1",
+		"picomatch": "^4.0.3",
+		"size-limit": "^11.2.0",
+		"vitest": "^4.1.0",
+		"zod": "^4.3.6"
+	},
+	"engines": {
+		"node": ">=20"
+	},
+	"publishConfig": {
+		"access": "public"
+	}
+}
