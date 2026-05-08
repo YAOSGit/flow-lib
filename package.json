@@ -1,6 +1,6 @@
 {
 	"name": "@yaos-git/flow-lib",
-	"version": "126.0.0",
+	"version": "226.0.1",
 	"description": "Schema-first flow orchestration library with pattern-based events.",
 	"type": "module",
 	"main": "dist/index.js",
@@ -56,8 +56,8 @@
 		"@types/picomatch": "^4.0.2",
 		"@typescript/native-preview": "^7.0.0-dev.20251216",
 		"@vitest/coverage-v8": "^4.1.0",
-		"@yaos-git/run-tui": "^126.0.0",
-		"@yaos-git/toolkit": "file:../toolkit/yaos-git-toolkit-0.0.26-3-19b.tgz",
+		"@yaos-git/run-tui": "226.0.0",
+		"@yaos-git/toolkit": "0.0.26-5-8d",
 		"esbuild": "^0.27.1",
 		"picomatch": "^4.0.3",
 		"size-limit": "^11.2.0",
